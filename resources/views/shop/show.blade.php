@@ -3,9 +3,9 @@
 @section('content')
 
 <div class="grid md:grid-cols-2 gap-10">
-    <div class="h-80 bg-gray-100 rounded-xl flex items-center justify-center text-6xl">
+    <div class="h-80 bg-gray-100 rounded-xl flex items-center justify-center text-6xl p-4">
         @if ($product->image)
-            <img src="{{ asset('storage/'.$product->image) }}" class="h-full w-full object-cover rounded-xl">
+            <img src="{{ asset('storage/'.$product->image) }}" class="h-full w-full object-contain">
         @else
             📦
         @endif
@@ -39,7 +39,13 @@
         <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
             @foreach ($related as $r)
                 <a href="{{ route('shop.show', $r) }}" class="bg-white border rounded-xl p-4 hover:shadow-md">
-                    <div class="h-24 bg-gray-100 rounded-lg mb-2 flex items-center justify-center text-2xl">📦</div>
+                    <div class="h-24 bg-gray-100 rounded-lg mb-2 flex items-center justify-center text-2xl p-2">
+                        @if ($r->image)
+                            <img src="{{ asset('storage/'.$r->image) }}" class="h-full w-full object-contain">
+                        @else
+                            📦
+                        @endif
+                    </div>
                     <p class="font-medium text-sm">{{ $r->name }}</p>
                     <p class="text-indigo-600 text-sm font-bold">{{ number_format($r->price, 2) }} ج.م</p>
                 </a>

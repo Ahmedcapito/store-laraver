@@ -32,8 +32,8 @@
 
     <p class="text-sm text-gray-500 mt-4">مفيش حساب؟ <a href="{{ route('register') }}" class="text-indigo-600 font-medium">اعمل حساب جديد</a></p>
 
-    <div class="mt-6 text-xs text-gray-400 border-t pt-3">
-        بيانات تجريبية: admin@store.test / password (أدمن) — user@store.test / password (يوزر)
-    </div>
+    <!-- <div class="mt-6 text-xs text-gray-400 border-t pt-3">
+        بيانات تجريبية: admin2@store.test / password (أدمن) — user@store.test / password (يوزر)
+    </div> -->
 </div>
 @endsection
